@@ -66,7 +66,7 @@ export default function Contact() {
             <motion.div variants={itemVariants} className="space-y-3">
               <h3 className="text-xl font-bold text-slate-200">Discutons de vos projets</h3>
               <p className="text-slate-400 text-sm font-light leading-relaxed tracking-wide">
-                Qu'il s'agisse d'une opportunité d'alternance, d'un projet de développement d'infrastructure ou d'une simple question technique, ma boîte de réception vous est grande ouverte.
+Qu'il s'agisse d'une opportunité d'alternance, d'un projet de développement d'infrastructure ou d'une simple question technique, ma boîte de réception vous est grande ouverte
               </p>
             </motion.div>
 
