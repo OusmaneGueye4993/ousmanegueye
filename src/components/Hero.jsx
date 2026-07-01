@@ -34,33 +34,16 @@ export default function Hero() {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accentGreen/10 rounded-full filter blur-[100px] -z-10" />
 
       <div className="max-w-5xl mx-auto text-center z-10">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-700 mb-6 text-xs font-semibold text-slate-300 tracking-wide"
-        >
-          <span className="w-2 h-2 rounded-full bg-accentGreen animate-pulse" />
-          Disponible pour un Stage
-        </motion.div>
-
-        {/* --- BLOC NOM & PRÉNOM --- */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-7xl font-extrabold tracking-tight mb-6 leading-none"
-        >
-          {firstName} <span className="text-transparent bg-clip-text bg-gradient-to-r from-accentCyan to-accentGreen">{lastName}</span>
-        </motion.h1>
-
-        {/* --- AJOUT DE LA PHOTO (AVATAR) SOUS LE NOM --- */}
+        
+        {/* --- 1. PHOTO DE PROFIL (Placée au sommet pour un rendu plus équilibré) --- */}
         {avatarUrl && (
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
+            transition={{ duration: 0.5 }}
             className="mb-6 flex justify-center"
           >
-            <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full p-1 bg-gradient-to-r from-accentCyan to-accentGreen shadow-xl shadow-accentCyan/10">
+            <div className="relative w-32 h-32 md:w-36 md:h-36 rounded-full p-1 bg-gradient-to-r from-accentCyan to-accentGreen shadow-2xl shadow-accentCyan/20">
               <img
                 src={avatarUrl}
                 alt={`${firstName} ${lastName}`}
@@ -70,15 +53,54 @@ export default function Hero() {
           </motion.div>
         )}
 
-        {/* --- TITRE ET BIO --- */}
-        <h2 className="text-xl md:text-2xl font-semibold text-slate-200 mb-4">{title}</h2>
+        {/* --- 2. BADGE DE DISPONIBILITÉ --- */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-700 mb-6 text-xs font-semibold text-slate-300 tracking-wide"
+        >
+          <span className="w-2 h-2 rounded-full bg-accentGreen animate-pulse" />
+          Disponible pour un Stage
+        </motion.div>
 
-        <motion.p className="text-base md:text-lg text-slate-400 max-w-3xl mx-auto mb-10 font-light leading-relaxed">
+        {/* --- 3. NOM & PRÉNOM --- */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="text-4xl md:text-7xl font-extrabold tracking-tight mb-6 leading-none"
+        >
+          {firstName} <span className="text-transparent bg-clip-text bg-gradient-to-r from-accentCyan to-accentGreen">{lastName}</span>
+        </motion.h1>
+
+        {/* --- 4. TITRE PROFESSIONNEL --- */}
+        <motion.h2 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="text-xl md:text-2xl font-semibold text-slate-200 mb-4"
+        >
+          {title}
+        </motion.h2>
+
+        {/* --- 5. BIOGRAPHIE --- */}
+        <motion.p 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="text-base md:text-lg text-slate-400 max-w-3xl mx-auto mb-10 font-light leading-relaxed"
+        >
           {bio}
         </motion.p>
 
-        {/* --- BOUTONS --- */}
-        <motion.div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+        {/* --- 6. ACTIONS (BOUTONS) --- */}
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+          className="flex flex-col sm:flex-row justify-center items-center gap-4"
+        >
           <a href="#projects" className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-accentCyan to-blue-600 text-darkBg font-bold text-sm shadow-lg shadow-accentCyan/20 hover:scale-[1.02] transition-all duration-300">
             Voir mes projets
           </a>
