@@ -35,7 +35,7 @@ export default function Hero() {
 
       <div className="max-w-5xl mx-auto text-center z-10">
         
-        {/* --- 1. PHOTO DE PROFIL --- */}
+        {/* --- 1. PHOTO DE PROFIL COMPLÈTEMENT CIRCULAIRE --- */}
         {avatarUrl && (
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -43,17 +43,17 @@ export default function Hero() {
             transition={{ duration: 0.5 }}
             className="mb-6 flex justify-center"
           >
-            <div className="relative w-22 h-22 md:w-36 md:h-26 rounded-full p-1 bg-gradient-to-r from-accentCyan to-accentGreen shadow-2xl shadow-accentCyan/20">
+            <div className="relative w-24 h-24 md:w-36 md:h-36 rounded-full p-1 bg-gradient-to-r from-accentCyan to-accentGreen shadow-2xl shadow-accentCyan/20 flex items-center justify-center">
               <img
                 src={avatarUrl}
                 alt={`${firstName} ${lastName}`}
-                className="w-full h-full object-cover rounded-full bg-slate-800"
+                className="w-full h-full object-cover aspect-square rounded-full bg-slate-800"
               />
             </div>
           </motion.div>
         )}
 
-        {/* --- 2. BADGE DE DISPONIBILITÉ (Placé juste sous le profil) --- */}
+        {/* --- 2. BADGE DE DISPONIBILITÉ --- */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -61,10 +61,10 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-700 mb-4 text-xs font-semibold text-slate-300 tracking-wide"
         >
           <span className="w-2 h-2 rounded-full bg-accentGreen animate-pulse" />
-          Disponible pour un Stage
+          Disponible pour un Stage & travail Freelance 
         </motion.div>
 
-        {/* --- 3. NOM & PRÉNOM (Taille réduite pour harmoniser avec le profil) --- */}
+        {/* --- 3. NOM & PRÉNOM --- */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -74,14 +74,16 @@ export default function Hero() {
           {firstName} <span className="text-transparent bg-clip-text bg-gradient-to-r from-accentCyan to-accentGreen">{lastName}</span>
         </motion.h1>
 
-        {/* --- 4. TITRE PROFESSIONNEL --- */}
+        {/* --- 4. TITRE PROFESSIONNEL EN COULEUR --- */}
         <motion.h2 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="text-xl md:text-2xl font-semibold text-slate-200 mb-4"
+          className="text-xl md:text-2xl font-bold mb-4 tracking-wide"
         >
-          {title}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-accentCyan to-accentGreen">
+            {title}
+          </span>
         </motion.h2>
 
         {/* --- 5. BIOGRAPHIE --- */}
