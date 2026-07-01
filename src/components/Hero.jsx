@@ -19,6 +19,9 @@ export default function Hero() {
 
   // ✅ Utilise getImageUrl centralisé pour le CV
   const getCvUrl = () => getImageUrl(profile?.cv_file) || "#";
+  
+  // ✅ Utilise getImageUrl pour l'avatar/photo de profil
+  const avatarUrl = profile?.avatar ? getImageUrl(profile.avatar) : null;
 
   const firstName = profile?.first_name || "Ousmane";
   const lastName  = profile?.last_name  || "Gueye";
@@ -40,6 +43,7 @@ export default function Hero() {
           Disponible pour un Stage
         </motion.div>
 
+        {/* --- BLOC NOM & PRÉNOM --- */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -48,12 +52,32 @@ export default function Hero() {
           {firstName} <span className="text-transparent bg-clip-text bg-gradient-to-r from-accentCyan to-accentGreen">{lastName}</span>
         </motion.h1>
 
+        {/* --- AJOUT DE LA PHOTO (AVATAR) SOUS LE NOM --- */}
+        {avatarUrl && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+            className="mb-6 flex justify-center"
+          >
+            <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full p-1 bg-gradient-to-r from-accentCyan to-accentGreen shadow-xl shadow-accentCyan/10">
+              <img
+                src={avatarUrl}
+                alt={`${firstName} ${lastName}`}
+                className="w-full h-full object-cover rounded-full bg-slate-800"
+              />
+            </div>
+          </motion.div>
+        )}
+
+        {/* --- TITRE ET BIO --- */}
         <h2 className="text-xl md:text-2xl font-semibold text-slate-200 mb-4">{title}</h2>
 
         <motion.p className="text-base md:text-lg text-slate-400 max-w-3xl mx-auto mb-10 font-light leading-relaxed">
           {bio}
         </motion.p>
 
+        {/* --- BOUTONS --- */}
         <motion.div className="flex flex-col sm:flex-row justify-center items-center gap-4">
           <a href="#projects" className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-accentCyan to-blue-600 text-darkBg font-bold text-sm shadow-lg shadow-accentCyan/20 hover:scale-[1.02] transition-all duration-300">
             Voir mes projets
