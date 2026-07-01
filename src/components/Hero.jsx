@@ -35,7 +35,7 @@ export default function Hero() {
 
       <div className="max-w-5xl mx-auto text-center z-10">
         
-        {/* --- 1. PHOTO DE PROFIL (Placée au sommet pour un rendu plus équilibré) --- */}
+        {/* --- 1. PHOTO DE PROFIL --- */}
         {avatarUrl && (
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -53,23 +53,23 @@ export default function Hero() {
           </motion.div>
         )}
 
-        {/* --- 2. BADGE DE DISPONIBILITÉ --- */}
+        {/* --- 2. BADGE DE DISPONIBILITÉ (Placé juste sous le profil) --- */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-700 mb-6 text-xs font-semibold text-slate-300 tracking-wide"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-700 mb-4 text-xs font-semibold text-slate-300 tracking-wide"
         >
           <span className="w-2 h-2 rounded-full bg-accentGreen animate-pulse" />
           Disponible pour un Stage
         </motion.div>
 
-        {/* --- 3. NOM & PRÉNOM --- */}
+        {/* --- 3. NOM & PRÉNOM (Taille réduite pour harmoniser avec le profil) --- */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="text-4xl md:text-7xl font-extrabold tracking-tight mb-6 leading-none"
+          className="text-3xl md:text-5xl font-extrabold tracking-tight mb-6 leading-none"
         >
           {firstName} <span className="text-transparent bg-clip-text bg-gradient-to-r from-accentCyan to-accentGreen">{lastName}</span>
         </motion.h1>
