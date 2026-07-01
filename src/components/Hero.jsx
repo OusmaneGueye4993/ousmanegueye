@@ -43,7 +43,7 @@ export default function Hero() {
             transition={{ duration: 0.5 }}
             className="mb-6 flex justify-center"
           >
-            <div className="relative w-32 h-32 md:w-36 md:h-36 rounded-full p-1 bg-gradient-to-r from-accentCyan to-accentGreen shadow-2xl shadow-accentCyan/20">
+            <div className="relative w-22 h-22 md:w-36 md:h-26 rounded-full p-1 bg-gradient-to-r from-accentCyan to-accentGreen shadow-2xl shadow-accentCyan/20">
               <img
                 src={avatarUrl}
                 alt={`${firstName} ${lastName}`}

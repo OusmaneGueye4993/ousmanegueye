@@ -79,7 +79,7 @@ export default function Navbar() {
           ))}
 
           {/* Bouton Dark/Light */}
-          <motion.button
+          {/* <motion.button
             onClick={toggle}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
@@ -87,7 +87,7 @@ export default function Navbar() {
             title={isDark ? 'Passer en mode clair' : 'Passer en mode sombre'}
           >
             {isDark ? <HiSun className="text-lg" /> : <HiMoon className="text-lg" />}
-          </motion.button>
+          </motion.button> */}
 
           {/* ✅ Bouton Se connecter modifié (Desktop) */}
           <button
